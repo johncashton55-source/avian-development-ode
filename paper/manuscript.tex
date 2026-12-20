@@ -15,6 +15,21 @@
 \bibliographystyle{plainnat}
 
 \captionsetup{font=small,labelfont=bf}
+
+% Float placement. The defaults insist that a sizeable fraction of each page
+% be body text, which strands full-width figures on pages of their own with
+% large gaps. These values let a big float take most of a page and let a
+% float page be filled more completely.
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
 \setlength{\parskip}{0.35em}
 
 \title{\textbf{A four-compartment model of resource allocation in the
@@ -264,7 +279,7 @@ values well above those in the earlier two-compartment draft. We regard this
 as a result rather than an adjustment: the published growth and energy data
 are only mutually consistent at a high maintenance fraction.
 
-\begin{table}[htbp]
+\begin{table}[tbp]
 \centering
 \caption{Parameter set for the four archetypes. Generated directly from the
 model source, not transcribed.}
@@ -291,9 +306,9 @@ nestling period, and so is a property of the construction rather than an
 independent finding. The mass panels, which are not constrained this way,
 separate clearly.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=\textwidth]{../figures/figure1_raw_trajectories.pdf}
+\includegraphics[width=0.96\textwidth]{../figures/figure1_raw_trajectories.pdf}
 \caption{Growth trajectories of four altricial archetypes under food
 abundance (solid) and a $20\%$ delivery shortfall (dashed). Columns: total
 mass; the four compartments under abundance; wing chord against its fledging
@@ -303,7 +318,7 @@ holds at this level of shortfall.}
 \label{fig:fig1}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{../figures/figure2_normalised.pdf}
 \caption{Trajectories normalised to their value at fledging, with age scaled
@@ -349,7 +364,7 @@ $12.5$ (Fig.~\ref{fig:fig4}). The asymmetric inflection timing that
 $\delta$ describes emerges from the allocation rules and the energy budget,
 and does not need to be fitted.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{../figures/figure3_janoschek_comparison.pdf}
 \caption{Model trajectories against the Janoschek curves fitted to the
@@ -366,7 +381,7 @@ defence breaks down, a threshold the model predicts rather than assumes: it
 is the point at which net energy can no longer cover even the wing's own
 demand. The fat-priority taxa show the opposite ordering throughout.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{../figures/figure4_reaction_norms.pdf}
 \caption{Reaction norms across a gradient of food shortfall. Panel (c) plots
@@ -380,7 +395,7 @@ shortfall.}
 
 Table~\ref{tab:valid} collects every comparison.
 
-\begin{table}[htbp]
+\begin{table}[tbp]
 \centering
 \caption{Model against the published record. Generated directly from the
 validation run.}
