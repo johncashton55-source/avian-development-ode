@@ -188,10 +188,7 @@ def figure1():
             if row == 3:
                 ax.set_xlabel("age  (days)")
 
-    fig.suptitle("Figure 1.  Growth trajectories of four altricial archetypes "
-                 "under food abundance and food stress",
-                 fontsize=11, fontweight="bold", y=0.998)
-    fig.tight_layout(rect=(0, 0, 1, 0.985))
+    fig.tight_layout()
     save(fig, "figure1_raw_trajectories")
 
 
@@ -224,20 +221,17 @@ def figure2():
     # colour and line style
     for i, sp in enumerate(ORDER):
         kx = 0.085 + i * 0.228
-        kax = fig.add_axes([kx, 0.935, 0.085, 0.060])
+        kax = fig.add_axes([kx, 0.952, 0.085, 0.056])
         kax.set_xlim(-20, 360)
         kax.set_ylim(0, 260)
         kax.set_aspect("equal")
         kax.set_axis_off()
         draw_bird(kax, ASSET_FOR[sp.key], bbox=(-20, 0, 380, 260),
                   lw=0.8, color=COLOUR[sp.key])
-        fig.text(kx + 0.095, 0.957, sp.name, fontsize=7.5, color=TEXT,
+        fig.text(kx + 0.095, 0.972, sp.name, fontsize=7.5, color=TEXT,
                  va="center", ha="left")
 
-    fig.suptitle("Figure 2.  Normalised growth trajectories: the shape of "
-                 "development, with scale divided out",
-                 fontsize=11, fontweight="bold", y=1.035)
-    fig.tight_layout(rect=(0, 0, 1, 0.905))
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     save(fig, "figure2_normalised")
 
 
@@ -314,11 +308,8 @@ def figure3(n=22):
     ax.set_title("(c)  Above zero, the wing is protected")
     tidy(ax)
 
-    fig.suptitle("Figure 3.  Reaction norms across a gradient of food "
-                 "shortfall: who sacrifices what",
-                 fontsize=11, fontweight="bold", y=1.0)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
-    save(fig, "figure3_reaction_norms")
+    fig.tight_layout()
+    save(fig, "figure4_reaction_norms")
 
 
 # --------------------------------------------------------------------------
@@ -365,11 +356,8 @@ def figure4(reduction=0.154):
         tidy(ax)
 
     axes[0].legend(loc="upper left", fontsize=6.4, ncol=1)
-    fig.suptitle("Figure 4.  Mechanistic trajectories against the Janoschek "
-                 "curves fitted to Ashton & Armstrong (2002), Fig. 3",
-                 fontsize=10.5, fontweight="bold", y=1.0)
-    fig.tight_layout(rect=(0, 0, 1, 0.93))
-    save(fig, "figure4_janoschek_comparison")
+    fig.tight_layout()
+    save(fig, "figure3_janoschek_comparison")
 
 
 def main():
