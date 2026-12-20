@@ -1,0 +1,462 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\usepackage{microtype}
+
+\bibliographystyle{plainnat}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+
+\title{\textbf{A four-compartment model of resource allocation in the
+altricial nestling:\\ wing growth is defended, body mass is not}}
+
+\author{J.\,C.\ Ashton}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Altricial nestlings grow under an energy budget they do not control, and
+when provisioning falls short they must decide which tissues to build. We
+present a four-compartment ordinary differential equation model that
+partitions the chick into flight apparatus, digestive tract, core soma and
+adipose reserve, and that makes allocation an explicit consequence of a
+priority rule acting on a shared energy budget. Four life-history archetypes
+are parameterised: an obligate fat-priority procellariiform (Madeiran
+Storm-Petrel \emph{Oceanodroma castro}), a fat-priority aerial insectivore
+with facultative hypothermia (Common Swift \emph{Apus apus}), a facultative
+wing-priority hirundine (Welcome Swallow \emph{Hirundo neoxena}), and a
+balanced somatic passerine (Common Blackbird \emph{Turdus merula}).
+
+The model is calibrated against the published record on body mass and
+energy requirement alone. Two features prove to be load-bearing. First,
+remigial demand must follow an ontogenetic timetable in age rather than a
+logistic in attained wing mass: otherwise a chick that falls behind
+automatically demands less wing, and the idea of defending wing growth has no
+content. Second, maintenance intensity must mature through the nestling
+period, or an allometric coefficient anchored on fledging mass demands an
+order of magnitude too much from a hatchling.
+
+Calibrating the per-chick food shortfall in a brood-enlargement experiment
+against the \emph{mass} response alone, the model predicts a wing-growth
+ratio of $1.000$ where $0.998$ was observed, and a peak-mass ratio of
+$0.938$ against $0.929$: the wing result is out of sample. The model also
+recovers the asymmetric curve shape of the empirical trajectories --
+Janoschek $\delta = 2.27$ against $2.33$ for mass -- without any
+phenomenological shape parameter being fitted. We report one substantive
+discrepancy rather than tuning it away: the mass depression following an
+acute $6.5$\,h fast is understated ($0.80$ against $0.34$), for reasons we
+show to be structural.
+\end{abstract}
+
+\section{Introduction}
+
+A nestling altricial bird is an organism assembling itself out of a supply
+it cannot regulate. Parents deliver food at a rate set by weather, prey
+availability and their own condition, and the chick converts whatever
+arrives into tissue. When delivery is ample the problem is trivial. When it
+is not, the chick faces a genuine allocation problem, because the tissues
+competing for energy are not interchangeable and do not cost the same.
+
+The economics are stark. Lean tissue costs roughly $6$\,kJ per gram to
+synthesise; depot fat costs roughly $38$. A gram of fat is therefore about
+six times as expensive as a gram of lean tissue, and a chick that commits to
+a lipid reserve is foregoing a great deal of structure. Whether that is
+worth doing depends entirely on how predictable the food supply is
+\citep{ashton2000}.
+
+Three allocation strategies have been described. \emph{Fat-priority} taxa
+commit a fixed share of energy to a lipid depot, buying insurance against
+provisioning failure at the cost of slow structural growth; procellariiforms
+are the canonical case, and \citet{congdon1990} showed the same pattern in
+the Black Noddy. \emph{Lean-priority} taxa do the reverse, holding fat to a
+minimum and converting energy into structure as fast as it arrives.
+\emph{Fixed-allocation} taxa divide energy in constant proportions
+regardless of circumstance, which is the natural null model.
+
+\citet{ashton2002} tested these alternatives directly in the Welcome
+Swallow using two manipulations. In the first, nestlings were deprived of
+food for $6.5$\,h at age six days and their subsequent growth compared with
+unmanipulated broodmates. In the second, broods were enlarged or reduced at
+age three days, imposing a sustained change in per-chick delivery. The
+result was unambiguous and is the central fact this paper sets out to
+explain mechanistically: \emph{mass} growth was strongly depressed while
+\emph{wing} growth was not measurably affected at all. Under brood
+enlargement, mass growth fell from $1.85$ to $1.69$\,g\,d$^{-1}$
+($t_9 = 3.3$, $P = 0.004$) while wing growth was $5.00$ versus
+$4.99$\,mm\,d$^{-1}$ ($t_9 = 0.15$, $P = 0.88$).
+
+Such a result falsifies both fixed allocation and fat priority, and it does
+so without needing a model. What a model can add is an account of
+\emph{how} a chick achieves it, and of what else must then be true. That is
+the purpose here.
+
+\section{The model}
+
+\subsection{State variables}
+
+The chick is partitioned into four compartments, each a mass in grams: the
+flight apparatus $W$ (remiges, follicles, and the pectoral musculature and
+skeleton that carry them), the digestive tract $D$, the core soma $S$, and
+the adipose reserve $F$. Total and lean mass are
+\begin{equation}
+M = W + D + S + F, \qquad L = W + D + S .
+\end{equation}
+The distinction matters because maintenance scales on lean tissue whereas
+mass -- the quantity a field worker weighs -- includes a fat store that is
+large in some taxa and negligible in others.
+
+Wing \emph{chord}, which is what is measured in the field, is obtained from
+wing mass by
+\begin{equation}
+\ell(t) = \ell_0 + (\ell_f - \ell_0)\left(W/W_{\mathrm{ref}}\right)^{\beta},
+\end{equation}
+where $W_{\mathrm{ref}}$ is the wing mass actually attained at fledging under
+abundance. Normalising on the asymptote $W_\infty$ instead would
+systematically understate the chord, because chicks fledge well short of it.
+
+\subsection{Feeding and the energy budget}
+
+Energy arrives in meals of size $m_{\mathrm{meal}}$ at rate
+$f_{\mathrm{meal}}$ with energy density $q_{\mathrm{diet}}$. Two ceilings
+act: a per-meal limit $m_{\mathrm{eff}} = \min(m_{\mathrm{meal}},
+c_{\mathrm{gut}}D)$, since a hatchling cannot swallow an adult bolus, and a
+throughput limit $I_{\mathrm{cap}} = \kappa_D D$. Assimilated intake is
+\begin{equation}
+I = a \min\!\left(f_{\mathrm{meal}} m_{\mathrm{eff}} q_{\mathrm{diet}}
+\varphi(t),\; \kappa_D D \right),
+\end{equation}
+with $\varphi \in \{0,1\}$ the provisioning indicator. For the storm-petrel
+these gut terms are set deliberately non-binding, because the thesis
+(Appendix 7) establishes that its digestive system does \emph{not} limit lean
+growth and that provisioning is extrinsically limited. Imposing a gut
+constraint there would manufacture a limitation the data exclude.
+
+Maintenance is
+\begin{equation}
+C = \left( m_0 L^{\alpha} \mu(L) + m_D D \right)\left(1 - \tau(1-\varphi)\right),
+\qquad
+\mu(L) = \mu_0 + (1-\mu_0)\left(L/L_\infty\right)^{p},
+\label{eq:maint}
+\end{equation}
+and net energy is $E_{\mathrm{net}} = I - C$.
+
+The maturation factor $\mu$ in Eq.~\ref{eq:maint} is not cosmetic. Altricial
+hatchlings are brooded and metabolically immature, and resting intensity per
+gram rises through the nestling period as thermoregulatory competence
+develops \citep{ricklefs1979}. Without it, a coefficient anchored on fledging
+mass demands roughly ten times too much maintenance from a one-gram
+hatchling; in testing, the chick could not then bootstrap out of the
+hatchling state at all, and both the swallow and the petrel collapsed to a
+starved steady state.
+
+\subsection{Maturational demand, and why the wing is different}
+
+Gut and soma have logistic demand in attained mass. The flight apparatus
+does not:
+\begin{equation}
+\widetilde{W}(t) = \frac{W_\infty}{1 + e^{-r_W(t - t_W)}}, \qquad
+G_W = r_W \widetilde{W}\left(1 - \widetilde{W}/W_\infty\right)
+\left[1 - (W/W_\infty)^{6}\right]_+ .
+\label{eq:wing}
+\end{equation}
+Remigial growth is driven by follicle activity on a developmental schedule
+and is only weakly sensitive to the size the wing has so far reached.
+
+This distinction is load-bearing, and it took a failed model to see it. If
+wing demand were logistic in $W$, a chick that fell behind would
+automatically \emph{demand} less wing; there would be nothing left for an
+allocation rule to defend, and no parameterisation could reproduce the
+observed sparing. With demand logistic in $W$ the model returned a wing
+ratio of $0.57$ under brood enlargement, against $0.998$ observed. Making
+the schedule age-based is what gives ``prioritisation of wing growth'' any
+content.
+
+\subsection{Allocation}
+
+Lean tissue costs $\varepsilon_L \approx 6$\,kJ\,g$^{-1}$ and fat
+$\varepsilon_F \approx 38$\,kJ\,g$^{-1}$. When $E_{\mathrm{net}} \geq 0$, a
+fraction $\theta$ is routed to lean synthesis and distributed across
+compartments by a \emph{priority cascade}: each compartment in a stated order
+is served to its full demand before the next receives anything. An empty
+order selects \emph{pro-rata} allocation, in which all compartments are
+scaled by a common factor; this is the fixed-allocation null and the natural
+representation of a balanced somatic strategy, where growth slows everywhere
+together rather than being triaged. Residual energy becomes fat, subject to
+a lipogenic ceiling and the recession term below.
+
+When $E_{\mathrm{net}} < 0$ the chick draws on itself. With
+$w = F/(F + F_{\mathrm{switch}})$ a smooth indicator that a usable reserve
+remains,
+\begin{equation}
+\frac{dF}{dt} = w\,\frac{E_{\mathrm{net}} - \varepsilon_L \sum_{k\in\mathcal{P}} \dot{X}_k}{\eta_{\mathrm{cat}}} - \delta(t)F,
+\qquad
+\frac{dS}{dt} \mathrel{+}= (1-w)\frac{E_{\mathrm{net}}}{\eta_{L}} ,
+\end{equation}
+recovering $\eta_{\mathrm{cat}} \approx 34$\,kJ\,g$^{-1}$ from lipid and
+$\eta_L \approx 20$ from lean tissue once fat is exhausted. The smoothing is
+a numerical necessity as well as a biological one: a hard switch at $F>0$
+renders the vector field discontinuous and drove LSODA's step size to zero,
+hanging the Blackbird integration indefinitely until it was smoothed.
+
+Taxa with a defence set $\mathcal{P}$ continue building those compartments
+during a deficit, financed by catabolising fat:
+$\dot{X}_k = \phi_{\mathrm{def}} G_k w$ for $k \in \mathcal{P}$. For the
+Welcome Swallow $\mathcal{P} = \{W\}$, so wing extension continues at the
+direct expense of body mass. For the fat-priority taxa $\mathcal{P} =
+\emptyset$: structural growth arrests and the reserve is spent on
+maintenance, defending mass and sacrificing wing, which is the Black Noddy
+pattern \citep{congdon1990}.
+
+This branch is where the archetypes separate, and it is worth being explicit
+that a universal ``all growth arrests'' rule is not neutral. That rule
+\emph{is} the fat-priority assumption; applied to every species it collapses
+all four archetypes onto the fixed-allocation null, which is exactly what we
+observed before the defence set was introduced.
+
+\subsection{Pre-fledging recession}
+
+Many species peak above fledging mass and then recede. A logistic switch in
+age, $\delta(t) = \delta_{\max}/(1 + e^{-s(t - t_{\mathrm{rec}})})$, acts on
+$F$ alone; structural tissue is never resorbed. The Blackbird, which
+deposits almost no fat, shows essentially no recession, and the model
+reproduces this without a species-specific exception.
+
+\section{Parameterisation}
+
+Table~\ref{tab:params} gives the full parameter set. Values derive from the
+thesis and the \emph{Ibis} paper where published, and otherwise from the
+constraint that the model reproduce peak mass, fledging mass, fledging wing
+chord and the daily energy requirement curve of Fig.~A3.
+
+One parameter deserves comment. The maintenance coefficient $m_0$ is pinned
+not by direct measurement but by gross production efficiency: net tissue
+accretion is a modest fraction of assimilated energy in altricial nestlings,
+so maintenance absorbs most of intake. Fitting $m_0$ and meal size jointly
+against the peak-requirement and production-efficiency constraints yields
+values well above those in the earlier two-compartment draft. We regard this
+as a result rather than an adjustment: the published growth and energy data
+are only mutually consistent at a high maintenance fraction.
+
+\begin{table}[htbp]
+\centering
+\caption{Parameter set for the four archetypes. Generated directly from the
+model source, not transcribed.}
+\label{tab:params}
+\small
+\input{table_parameters}
+\end{table}
+
+\section{Results}
+
+\subsection{Growth trajectories}
+
+Figure~\ref{fig:fig1} shows raw trajectories for all four archetypes under
+abundance and under a $20\%$ delivery shortfall. The compartment panels make
+the archetype differences concrete: the petrel and swift build large lipid
+depots that peak near two thirds of the way through the nestling period and
+are then drawn down, the swallow builds a smaller one, and the Blackbird
+essentially none.
+
+Figure~\ref{fig:fig2} divides out scale. The wing panels are nearly
+superimposed across species -- but this is a consequence of the shared
+feather timetable in Eq.~\ref{eq:wing}, whose rate was scaled inversely with
+nestling period, and so is a property of the construction rather than an
+independent finding. The mass panels, which are not constrained this way,
+separate clearly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure1_raw_trajectories.pdf}
+\caption{Growth trajectories of four altricial archetypes under food
+abundance (solid) and a $20\%$ delivery shortfall (dashed). Columns: total
+mass; the four compartments under abundance; wing chord against its fledging
+target; and the energy budget. Note that the wing-chord curves for the
+petrel and swallow are nearly coincident across regimes -- the defence
+holds at this level of shortfall.}
+\label{fig:fig1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure2_normalised.pdf}
+\caption{Trajectories normalised to their value at fledging, with age scaled
+by nestling period.}
+\label{fig:fig2}
+\end{figure}
+
+\subsection{The brood manipulation: an out-of-sample prediction}
+
+The per-chick reduction in delivery under brood enlargement is not a
+published quantity. Brood size was changed from a mean of $1.75$ to $4.29$,
+but parents compensate to an unmeasured degree, so the realised shortfall is
+unobserved. Fixing it arbitrarily would make both the mass and the wing
+comparison arbitrary.
+
+We therefore estimate the shortfall from the \emph{mass} ratio alone. A
+$15.4\%$ reduction reproduces the observed $1.69/1.85 = 0.914$ exactly. The
+wing ratio is then a genuine out-of-sample prediction, since nothing in the
+fit sees the wing data: the model returns $1.000$ against $0.998$ observed.
+The peak-mass ratio, also unfitted, is $0.938$ against $0.929$.
+
+Applying the same shortfall to the other archetypes produces the expected
+contrast. The petrel and swift sacrifice wing to defend mass; the Blackbird,
+allocating pro rata, sheds both.
+
+\subsection{Curve shape without a shape parameter}
+
+The empirical trajectories of \citet{ashton2002} were fitted with the
+four-parameter Janoschek function,
+\begin{equation}
+Y(t) = A - (A - Y_0)\exp(-k t^{\delta}),
+\end{equation}
+chosen for its freely placed inflection without the convergence instability
+of the Richards equation. Here $\delta$ is phenomenological: it is estimated
+from the data and carries no mechanism.
+
+Refitting the Janoschek function to the digitised Fig.~3 points gives
+$\delta = 2.33$ for mass (inflection at day $6.8$) and $\delta = 2.45$ for
+wing (inflection at day $11.3$), with $R^2 > 0.999$ throughout. Fitting the
+same function to the \emph{model's} output -- which was never tuned to
+$\delta$ -- returns $2.27$ and $2.34$, with inflections at days $6.9$ and
+$12.5$ (Fig.~\ref{fig:fig4}). The asymmetric inflection timing that
+$\delta$ describes emerges from the allocation rules and the energy budget,
+and does not need to be fitted.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure4_janoschek_comparison.pdf}
+\caption{Model trajectories against the Janoschek curves fitted to the
+digitised Fig.~3 of \citet{ashton2002}. In panel (b) the two treatments
+coincide: wing growth is fully defended.}
+\label{fig:fig4}
+\end{figure}
+
+\subsection{Reaction norms}
+
+Figure~\ref{fig:fig3} sweeps the shortfall continuously. The swallow holds
+wing growth essentially unchanged up to about a $15\%$ shortfall and then
+defence breaks down, a threshold the model predicts rather than assumes: it
+is the point at which net energy can no longer cover even the wing's own
+demand. The fat-priority taxa show the opposite ordering throughout.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure3_reaction_norms.pdf}
+\caption{Reaction norms across a gradient of food shortfall. Panel (c) plots
+the sparing margin $\Delta W - \Delta M$ rather than a ratio, because
+$\Delta W/\Delta M$ has a denominator that passes through zero at mild
+shortfall.}
+\label{fig:fig3}
+\end{figure}
+
+\subsection{Validation summary}
+
+Table~\ref{tab:valid} collects every comparison.
+
+\begin{table}[htbp]
+\centering
+\caption{Model against the published record. Generated directly from the
+validation run.}
+\label{tab:valid}
+\small
+\input{table_validation}
+\end{table}
+
+\section{Discussion}
+
+\subsection{What the model shows}
+
+The substantive claim is that wing sparing does not require a dedicated
+mechanism. It follows from two ingredients that are independently
+motivated: a feather-growth schedule set by age rather than by attained
+size, and a priority ordering that places the flight apparatus first. Given
+those, the observed dissociation between mass and wing responses emerges,
+quantitatively, from an energy budget calibrated on mass data alone.
+
+The threshold behaviour in Fig.~\ref{fig:fig3} is the model's most testable
+prediction. Defence of wing growth is not unconditional: it holds while net
+energy covers the wing's scheduled demand and fails fairly abruptly
+thereafter. A manipulation more severe than the brood enlargement should
+therefore reveal wing depression in the swallow, and the model predicts
+roughly where.
+
+\subsection{A discrepancy we are not explaining away}
+
+The model reproduces the wing response to acute deprivation ($DW/NW =
+0.999$ against $0.97$) and the direction and significance of the contrast,
+but returns $DM/NM \approx 0.80$ against $0.34$ observed. We report this
+rather than tuning it away, because the gap is structural and informative.
+
+A $6.5$\,h fast withholds about $13.5\%$ of the energy delivered across the
+$48$\,h measurement window. In a tissue-only budget it therefore cannot
+remove two thirds of two days' net accretion unless growth is already near
+zero -- no parameterisation that also reproduces the growth curves can
+achieve it. Two effects outside the model's scope account for the
+remainder. The first is gut clearance: the authors' own control shows that
+$0.79$\,g of the $0.84$\,g lost during the fast was recovered as faeces, so
+acute mass loss is overwhelmingly digesta, which a tissue model does not
+carry. The second is post-fast competitive asymmetry against unmanipulated
+broodmates, a brood-level process rather than a property of an individual's
+energy budget.
+
+Both confounds are absent from the sustained brood manipulation, which is
+accordingly the stronger quantitative test -- and there the model's
+agreement is close. Representing gut contents as a fifth, non-structural
+compartment would let the model address the acute measurement directly, and
+is the obvious next step.
+
+\subsection{Limitations}
+
+Four should be stated plainly. The model is deterministic, so it cannot
+address the stochastic-dynamic-programming questions about optimal reserve
+levels under uncertain provisioning that motivated the fat-priority
+literature. Parental delivery is exogenous, whereas real parents respond to
+chick demand. Brood competition is absent, so the model describes a chick
+rather than a brood. And the parameter set is identified against aggregate
+curves rather than fitted to individual growth records, so the uncertainty
+on individual parameters is not quantified; the agreement in
+Table~\ref{tab:valid} should be read as consistency, not as a formal fit.
+
+\section{Software}
+
+The model, the calibration harness, the figure pipeline and the browser
+simulator are available in the accompanying repository. The Python reference
+integrates with LSODA; the browser simulator uses classical fixed-step RK4
+and is generated from the same source, so there is no second copy of the
+parameter set. The two independent integrators agree on peak mass, fledging
+mass and fledging wing chord to three significant figures for all four
+species.
+
+\begin{thebibliography}{9}
+\bibitem[Ashton(2000)]{ashton2000}
+Ashton, J.C. (2000) \emph{The Evolution of Avian Growth Rates in Variable
+Environments}. Unpublished PhD thesis, Massey University, New Zealand.
+
+\bibitem[Ashton \& Armstrong(2002)]{ashton2002}
+Ashton, J.C. \& Armstrong, D.P. (2002) Facultative prioritization of wing
+growth in the Welcome Swallow \emph{Hirundo neoxena}. \emph{Ibis}
+144: 470--477.
+
+\bibitem[Congdon(1990)]{congdon1990}
+Congdon, B.C. (1990) Brood enlargement and postnatal development in the
+Black Noddy \emph{Anous minutus}. \emph{Emu} 90: 241--247.
+
+\bibitem[Ricklefs(1979)]{ricklefs1979}
+Ricklefs, R.E. (1979) Adaptation, constraint, and compromise in avian
+postnatal development. \emph{Biological Reviews} 54: 269--290.
+\end{thebibliography}
+
+\end{document}
