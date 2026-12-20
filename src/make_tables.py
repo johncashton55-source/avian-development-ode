@@ -15,7 +15,7 @@ import numpy as np
 
 from empirical import TABLE1, TABLE2, fit_all_fig3, fit_janoschek, \
     janoschek_inflection
-from model import (ABUNDANCE, SPECIES, STRESS, SWALLOW, Regime,
+from model import (ABUNDANCE, SPECIES, STRESS, SWALLOW, Regime, interp_at,
                    brood_enlargement_experiment, deprivation_experiment,
                    simulate)
 
@@ -45,6 +45,8 @@ def parameters_table():
         ("Assimilation efficiency", "a", "--", "a_assim", 2),
         ("Gut throughput", "\\kappa_D", "kJ g$^{-1}$ d$^{-1}$", "kappa_D", 1),
         ("Per-meal gut limit", "c_{\\mathrm{gut}}", "--", "c_gut", 2),
+        ("Gut atrophy rate", "k_{\\mathrm{atr}}", "d$^{-1}$", "k_atrophy", 3),
+        ("Digesta retention", "\\tau_{\\mathrm{gut}}", "d", "tau_gut", 3),
         ("Maintenance coefficient", "m_0", "kJ g$^{-\\alpha}$ d$^{-1}$", "m0", 2),
         ("Maturation at hatching", "\\mu_0", "--", "mu0", 2),
         ("Torpor depth", "\\tau", "--", "tau_torpor", 2),
@@ -93,6 +95,9 @@ def validation_table():
 
     res = {sp.key: simulate(sp, ABUNDANCE) for sp in SPECIES}
     dm, dw = deprivation_experiment(SWALLOW)
+    dep = simulate(SWALLOW, Regime("dep", fast_windows=((6.0, 6.0 + 6.5 / 24),)),
+                   n=3000, t_end=7.5)
+    aa, bb = interp_at(dep, 6.0), interp_at(dep, 6.0 + 6.5 / 24)
 
     rows = [
         ("Peak mass, Welcome Swallow (g)", res["swallow"]["M"].max(), 18.92,
@@ -124,6 +129,10 @@ def validation_table():
          "Ibis Fig.~3"),
         ("Janoschek inflection, wing (d)", i_wing,
          emp["wing_reduced"]["inflection"], "Ibis Fig.~3"),
+        ("Acute 6.5\\,h mass loss (g)", aa["M_obs"] - bb["M_obs"],
+         0.84, "Ibis, gut control"),
+        ("\\quad of which digesta (g)", aa["Gc"] - bb["Gc"],
+         0.79, "Ibis, gut control"),
         ("$DW/NW$, acute 6.5\\,h fast", dw, TABLE1["by_brood"]["DW_NW"],
          "Ibis Table 1"),
         ("$DM/NM$, acute 6.5\\,h fast \\emph{(see text)}", dm,

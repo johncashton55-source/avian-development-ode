@@ -164,7 +164,7 @@
 
 <script>
 "use strict";
-const SPECIES = [{"key": "petrel", "name": "Madeiran Storm-Petrel", "latin": "Oceanodroma castro", "archetype": "Obligate fat-priority (pelagic)", "W_inf": 7.92, "D_inf": 4.68, "S_inf": 23.4, "F_inf": 24.0, "r_W": 0.115, "r_W_sched": 0.0944, "t_mid_W": 40.9, "r_D": 0.26, "r_S": 0.135, "r_F": 0.2, "W0": 0.25, "D0": 0.75, "S0": 2.6, "F0": 0.2, "f_meal": 1.0, "m_meal": 13.3129, "q_diet": 9.3, "a_assim": 0.84, "kappa_D": 60.0, "c_gut": 20.0, "m0": 6.468, "alpha": 0.72, "mu0": 0.32, "p_mu": 0.7, "m_D": 0.26, "tau_torpor": 0.18, "defend": [], "defend_frac": 0.0, "policy": "fat_priority", "theta0": 0.38, "theta_max": 0.9, "order": ["D", "S", "W"], "delta_max": 0.145, "t_rec": 44.0, "s_rec": 0.42, "T_fledge": 62.0, "wing_fledge": 122.0, "wing_hatch": 4.0, "beta_wing": 0.84, "W_ref": 6.643, "V_food": 0.33, "colour": "#0072B2", "asset": "procellariiforme", "L_inf": 36.0}, {"key": "swift", "name": "Common Swift", "latin": "Apus apus", "archetype": "Obligate fat-priority (+ torpor)", "W_inf": 9.6, "D_inf": 3.5, "S_inf": 18.9, "F_inf": 22.0, "r_W": 0.145, "r_W_sched": 0.1393, "t_mid_W": 27.71, "r_D": 0.3, "r_S": 0.165, "r_F": 0.22, "W0": 0.2, "D0": 0.62, "S0": 2.0, "F0": 0.1, "f_meal": 8.0, "m_meal": 2.2909, "q_diet": 5.6, "a_assim": 0.76, "kappa_D": 38.0, "c_gut": 6.0, "m0": 5.354, "alpha": 0.72, "mu0": 0.32, "p_mu": 0.7, "m_D": 0.28, "tau_torpor": 0.42, "defend": [], "defend_frac": 0.0, "policy": "fat_priority", "theta0": 0.42, "theta_max": 0.9, "order": ["D", "S", "W"], "delta_max": 0.26, "t_rec": 33.0, "s_rec": 0.55, "T_fledge": 42.0, "wing_fledge": 168.0, "wing_hatch": 5.0, "beta_wing": 0.82, "W_ref": 7.983, "V_food": 0.3, "colour": "#D55E00", "asset": "swift", "L_inf": 32.0}, {"key": "swallow", "name": "Welcome Swallow", "latin": "Hirundo neoxena", "archetype": "Facultative wing-priority", "W_inf": 3.78, "D_inf": 1.62, "S_inf": 8.1, "F_inf": 6.8, "r_W": 0.33, "r_W_sched": 0.2659, "t_mid_W": 14.51, "r_D": 0.5, "r_S": 0.36, "r_F": 0.5, "W0": 0.09, "D0": 0.26, "S0": 0.75, "F0": 0.05, "f_meal": 32.0, "m_meal": 0.616, "q_diet": 6.2, "a_assim": 0.72, "kappa_D": 72.0, "c_gut": 0.4, "m0": 10.125, "alpha": 0.72, "mu0": 0.3, "p_mu": 0.7, "m_D": 0.3, "tau_torpor": 0.05, "defend": ["W"], "defend_frac": 1.0, "policy": "facultative", "theta0": 0.0, "theta_max": 1.0, "order": ["W", "D", "S"], "delta_max": 0.6, "t_rec": 15.5, "s_rec": 0.95, "T_fledge": 22.0, "wing_fledge": 104.0, "wing_hatch": 4.0, "beta_wing": 0.78, "W_ref": 3.151, "V_food": 0.18, "colour": "#009E73", "asset": "swallow", "L_inf": 13.5}, {"key": "blackbird", "name": "Common Blackbird", "latin": "Turdus merula", "archetype": "Balanced somatic / lean-priority", "W_inf": 14.4, "D_inf": 10.1, "S_inf": 47.5, "F_inf": 4.5, "r_W": 0.34, "r_W_sched": 0.3441, "t_mid_W": 11.21, "r_D": 0.52, "r_S": 0.38, "r_F": 0.3, "W0": 0.35, "D0": 1.05, "S0": 4.2, "F0": 0.15, "f_meal": 45.0, "m_meal": 0.745, "q_diet": 5.0, "a_assim": 0.74, "kappa_D": 44.0, "c_gut": 0.26, "m0": 4.75, "alpha": 0.72, "mu0": 0.3, "p_mu": 0.7, "m_D": 0.3, "tau_torpor": 0.0, "defend": ["W"], "defend_frac": 0.95, "policy": "lean_priority", "theta0": 0.9, "theta_max": 0.97, "order": [], "delta_max": 0.15, "t_rec": 14.0, "s_rec": 1.1, "T_fledge": 17.0, "wing_fledge": 92.0, "wing_hatch": 4.0, "beta_wing": 0.8, "W_ref": 12.009, "V_food": 0.05, "colour": "#CC79A7", "asset": "blackbird", "L_inf": 72.0}];
+const SPECIES = [{"key": "petrel", "name": "Madeiran Storm-Petrel", "latin": "Oceanodroma castro", "archetype": "Obligate fat-priority (pelagic)", "W_inf": 7.92, "D_inf": 4.68, "S_inf": 23.4, "F_inf": 24.0, "r_W": 0.115, "r_W_sched": 0.0944, "t_mid_W": 40.9, "r_D": 0.26, "r_S": 0.135, "r_F": 0.2, "W0": 0.25, "D0": 0.75, "S0": 2.6, "F0": 0.2, "f_meal": 1.0, "m_meal": 13.3129, "q_diet": 9.3, "a_assim": 0.84, "kappa_D": 60.0, "c_gut": 20.0, "k_atrophy": 0.03, "tau_gut": 0.3, "m0": 6.468, "alpha": 0.72, "mu0": 0.32, "p_mu": 0.7, "m_D": 0.26, "tau_torpor": 0.18, "defend": [], "defend_frac": 0.0, "policy": "fat_priority", "theta0": 0.38, "theta_max": 0.9, "order": ["D", "S", "W"], "delta_max": 0.145, "t_rec": 44.0, "s_rec": 0.42, "T_fledge": 62.0, "wing_fledge": 122.0, "wing_hatch": 4.0, "beta_wing": 0.84, "W_ref": 6.643, "V_food": 0.33, "colour": "#0072B2", "asset": "procellariiforme", "L_inf": 36.0}, {"key": "swift", "name": "Common Swift", "latin": "Apus apus", "archetype": "Obligate fat-priority (+ torpor)", "W_inf": 9.6, "D_inf": 3.5, "S_inf": 18.9, "F_inf": 22.0, "r_W": 0.145, "r_W_sched": 0.1393, "t_mid_W": 27.71, "r_D": 0.3, "r_S": 0.165, "r_F": 0.22, "W0": 0.2, "D0": 0.62, "S0": 2.0, "F0": 0.1, "f_meal": 8.0, "m_meal": 2.2909, "q_diet": 5.6, "a_assim": 0.76, "kappa_D": 38.0, "c_gut": 6.0, "k_atrophy": 0.06, "tau_gut": 0.12, "m0": 5.354, "alpha": 0.72, "mu0": 0.32, "p_mu": 0.7, "m_D": 0.28, "tau_torpor": 0.42, "defend": [], "defend_frac": 0.0, "policy": "fat_priority", "theta0": 0.42, "theta_max": 0.9, "order": ["D", "S", "W"], "delta_max": 0.26, "t_rec": 33.0, "s_rec": 0.55, "T_fledge": 42.0, "wing_fledge": 168.0, "wing_hatch": 5.0, "beta_wing": 0.82, "W_ref": 7.983, "V_food": 0.3, "colour": "#D55E00", "asset": "swift", "L_inf": 32.0}, {"key": "swallow", "name": "Welcome Swallow", "latin": "Hirundo neoxena", "archetype": "Facultative wing-priority", "W_inf": 3.78, "D_inf": 1.62, "S_inf": 8.1, "F_inf": 6.8, "r_W": 0.33, "r_W_sched": 0.2659, "t_mid_W": 14.51, "r_D": 0.5, "r_S": 0.36, "r_F": 0.5, "W0": 0.09, "D0": 0.26, "S0": 0.75, "F0": 0.05, "f_meal": 32.0, "m_meal": 0.616, "q_diet": 6.2, "a_assim": 0.72, "kappa_D": 72.0, "c_gut": 0.4, "k_atrophy": 0.147, "tau_gut": 0.0495, "m0": 10.125, "alpha": 0.72, "mu0": 0.3, "p_mu": 0.7, "m_D": 0.3, "tau_torpor": 0.05, "defend": ["W"], "defend_frac": 1.0, "policy": "facultative", "theta0": 0.0, "theta_max": 1.0, "order": ["W", "D", "S"], "delta_max": 0.6, "t_rec": 15.5, "s_rec": 0.95, "T_fledge": 22.0, "wing_fledge": 104.0, "wing_hatch": 4.0, "beta_wing": 0.78, "W_ref": 3.151, "V_food": 0.18, "colour": "#009E73", "asset": "swallow", "L_inf": 13.5}, {"key": "blackbird", "name": "Common Blackbird", "latin": "Turdus merula", "archetype": "Balanced somatic / lean-priority", "W_inf": 14.4, "D_inf": 10.1, "S_inf": 47.5, "F_inf": 4.5, "r_W": 0.34, "r_W_sched": 0.3441, "t_mid_W": 11.21, "r_D": 0.52, "r_S": 0.38, "r_F": 0.3, "W0": 0.35, "D0": 1.05, "S0": 4.2, "F0": 0.15, "f_meal": 45.0, "m_meal": 0.745, "q_diet": 5.0, "a_assim": 0.74, "kappa_D": 44.0, "c_gut": 0.26, "k_atrophy": 0.147, "tau_gut": 0.056, "m0": 4.75, "alpha": 0.72, "mu0": 0.3, "p_mu": 0.7, "m_D": 0.3, "tau_torpor": 0.0, "defend": ["W"], "defend_frac": 0.95, "policy": "lean_priority", "theta0": 0.9, "theta_max": 0.97, "order": [], "delta_max": 0.15, "t_rec": 14.0, "s_rec": 1.1, "T_fledge": 17.0, "wing_fledge": 92.0, "wing_hatch": 4.0, "beta_wing": 0.8, "W_ref": 12.009, "V_food": 0.05, "colour": "#CC79A7", "asset": "blackbird", "L_inf": 72.0}];
 const SVGD = {"procellariiforme": "M 334.0 111.8 C 320.0 107.5 285.9 96.6 271.6 86.3 C 251.3 83.4 239.3 90.6 235.7 103.8 C 230.9 108.6 226.0 94.7 178.0 89.4 C 148.0 92.9 124.0 107.0 110.0 115.0 C 83.6 111.7 54.3 112.8 34.3 116.7 C 68.3 138.0 80.0 140.0 92.0 142.0 C 64.3 158.5 42.3 169.6 32.3 177.0 C 62.3 171.9 86.0 154.0 110.0 145.0 C 150.0 175.0 204.0 179.5 244.0 170.6 C 244.1 150.3 258.4 134.2 278.0 131.8 C 290.7 121.7 293.1 118.3 318.4 117.7 C 326.2 115.8 330.0 113.8 334.0 111.8 M 226.0 99.1 C 163.8 53.2 90.6 28.6 43.0 24.4 C 27.0 36.4 116.2 98.0 196.7 111.3 M 218.0 145.0 C 159.4 193.8 86.2 222.4 42.3 228.6 C 44.3 212.6 122.8 152.6 199.7 138.1 M 202.0 175.0 C 200.0 180.5 198.0 184.9 197.0 189.3 M 197.0 189.3 C 189.0 192.1 181.0 193.2 174.0 193.2 M 197.0 189.3 C 205.0 192.1 213.0 193.7 220.0 193.7", "swift": "M 308.7 113.1 C 302.6 111.3 284.8 98.8 271.4 89.2 C 252.3 86.5 241.2 93.2 237.8 105.5 C 233.3 110.0 226.0 100.6 178.0 96.1 C 148.0 99.1 124.0 110.9 110.0 117.5 C 91.4 117.2 76.7 121.4 56.7 126.6 C 90.7 138.0 80.0 140.0 92.0 142.0 C 86.7 153.0 64.7 160.8 54.7 166.0 C 84.7 164.2 86.0 154.0 110.0 142.5 C 150.0 167.5 204.0 171.2 244.0 163.9 C 245.6 146.9 259.1 133.9 277.4 131.7 C 289.2 122.3 291.5 114.6 301.9 115.5 C 305.3 117.1 304.7 115.1 308.7 113.1 M 226.0 104.2 C 150.5 50.2 61.7 20.2 4.0 14.2 C -12.0 26.2 92.8 98.3 190.5 114.4 M 218.0 142.5 C 147.0 198.5 58.2 232.5 4.9 240.5 C 6.9 224.5 102.6 154.1 195.8 137.2", "swallow": "M 316.2 111.3 C 308.3 107.8 286.3 95.9 271.7 85.4 C 250.9 82.4 238.7 89.8 235.0 103.2 C 230.1 108.1 226.0 97.6 178.0 92.8 C 148.0 96.0 124.0 109.0 110.0 116.2 C 77.0 111.9 35.4 111.1 15.4 114.0 C 49.4 138.0 80.0 140.0 92.0 142.0 C 45.4 160.0 23.4 172.0 13.4 180.0 C 43.4 174.0 86.0 154.0 110.0 143.8 C 150.0 171.3 204.0 175.3 244.0 167.2 C 243.6 148.6 258.2 134.2 278.3 131.8 C 291.2 121.5 293.7 116.3 307.4 116.2 C 311.8 115.3 312.2 113.3 316.2 111.3 M 226.0 101.7 C 166.8 58.8 97.2 36.3 52.0 32.7 C 36.0 44.7 121.6 99.6 198.2 113.5 M 218.0 143.8 C 162.3 189.8 92.7 216.4 51.0 221.9 C 53.0 205.9 127.5 152.2 200.6 137.1", "blackbird": "M 349.0 109.1 C 331.0 106.4 288.3 92.2 272.1 80.6 C 249.1 77.4 235.6 85.5 231.5 100.4 C 226.1 105.8 226.0 88.8 178.0 82.6 C 148.0 86.7 124.0 103.2 110.0 112.5 C 79.4 114.5 42.3 123.8 22.3 132.0 C 19.3 150.0 21.3 162.0 28.3 168.0 C 70.0 152.0 94.0 150.6 110.0 152.7 C 150.0 182.6 204.0 187.7 244.0 177.4 C 241.0 153.7 257.2 134.7 279.4 132.0 C 293.7 120.6 296.4 112.6 329.0 113.0 C 339.0 113.1 345.0 111.1 349.0 109.1 M 226.0 93.9 C 185.2 57.9 137.2 39.9 106.0 67.9 C 90.0 91.9 154.0 101.9 206.8 109.9 M 218.0 147.5 C 179.6 187.5 131.6 209.5 102.8 185.5 C 104.8 153.5 155.6 147.5 206.0 137.5 M 202.0 182.6 C 200.0 192.6 198.0 200.6 197.0 208.6 M 197.0 208.6 C 189.0 213.6 181.0 215.6 174.0 215.6 M 197.0 208.6 C 205.0 213.6 213.0 216.6 220.0 216.6"};
 const VIEWBOX = "0 0 400 260";
 const EPS_L = 6.0, EPS_F = 38.0, ETA_CAT = 34.0,
@@ -214,7 +214,8 @@ function cascade(Elean, dem, order) {
 }
 function rhs(sp, p, t, y) {
   const W = Math.max(y[0], 1e-9), D = Math.max(y[1], 1e-9),
-        S = Math.max(y[2], 1e-9), F = Math.max(y[3], 0);
+        S = Math.max(y[2], 1e-9), F = Math.max(y[3], 0),
+        Gc = Math.max(y[4], 0);
   const L = W + D + S;
   const phi = phiOf(p, t);
   const scale = 1 - p.cut;
@@ -259,7 +260,14 @@ function rhs(sp, p, t, y) {
     dF = w * ((Enet - cost) / ETA_CAT) - del * F;
     dS += (1 - w) * (Enet / ETA_L);
   }
-  return [dW, dD, dS, dF];
+  // Gut atrophy: an unfed tract shrinks, and since assimilation capacity
+  // is proportional to D, that throttles intake after refeeding. Bounded
+  // by the authors' control, which left at most ~0.05 g of the 0.84 g
+  // acute loss unaccounted for by faeces.
+  dD -= sp.k_atrophy * D * (1 - phi);
+  // Digesta: not tissue, not part of M, but part of what a balance reads.
+  const dGc = (Igross / Math.max(p.q, 1e-9)) - Gc / sp.tau_gut;
+  return [dW, dD, dS, dF, dGc];
 }
 function wingMM(sp, W) {
   const r = Math.max(W, 0) / sp.W_ref;
@@ -268,13 +276,15 @@ function wingMM(sp, W) {
 /* classical fourth-order Runge-Kutta, fixed step */
 function integrate(sp, p) {
   const h = 0.005, n = Math.round(sp.T_fledge / h);
-  let y = [sp.W0, sp.D0, sp.S0, sp.F0];
+  const m0 = Math.min(sp.m_meal * p.m, sp.c_gut * sp.D0);
+  let y = [sp.W0, sp.D0, sp.S0, sp.F0, p.f * m0 * sp.tau_gut];
   const keep = Math.max(1, Math.round(n / 600));
-  const out = { t: [], W: [], D: [], S: [], F: [], M: [], wing: [] };
+  const out = { t: [], W: [], D: [], S: [], F: [], M: [], wing: [], Gc: [] };
   const push = (t, y) => {
     out.t.push(t); out.W.push(y[0]); out.D.push(y[1]);
     out.S.push(y[2]); out.F.push(Math.max(y[3], 0));
     out.M.push(y[0] + y[1] + y[2] + Math.max(y[3], 0));
+    out.Gc.push(Math.max(y[4], 0));
     out.wing.push(wingMM(sp, y[0]));
   };
   push(0, y);
@@ -288,8 +298,8 @@ function integrate(sp, p) {
     const y4 = y.map((v, j) => v + h * k3[j]);
     const k4 = rhs(sp, p, t + h, y4);
     y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
-    for (let j = 0; j < 4; j++) if (!isFinite(y[j])) y[j] = 0;
-    y[3] = Math.max(y[3], 0);
+    for (let j = 0; j < 5; j++) if (!isFinite(y[j])) y[j] = 0;
+    y[3] = Math.max(y[3], 0); y[4] = Math.max(y[4], 0);
     if ((i + 1) % keep === 0) push(t + h, y);
   }
   return out;
@@ -301,7 +311,7 @@ const SERIES = [
   { k: "M",    lab: "total mass (g)",   col: "#0072B2", dash: [] },
   { k: "wing", lab: "wing chord (mm)",  col: "#D55E00", dash: [] },
   { k: "F",    lab: "fat F (g)",        col: "#009E73", dash: [7, 4] },
-  { k: "W",    lab: "wing mass W (g)",  col: "#CC79A7", dash: [2, 3] },
+  { k: "Gc",   lab: "digesta (g)",      col: "#CC79A7", dash: [2, 3] },
 ];
 function niceMax(v) {
   if (v <= 0) return 1;

@@ -58,7 +58,10 @@ Janoschek $\delta = 2.27$ against $2.33$ for mass -- without any
 phenomenological shape parameter being fitted. We report one substantive
 discrepancy rather than tuning it away: the mass depression following an
 acute $6.5$\,h fast is understated ($0.80$ against $0.34$), for reasons we
-show to be structural.
+show to be structural: extending the model to track digesta and gut atrophy
+shows that the authors' own gut-content control excludes both as
+explanations, which locates the residual in brood-level competition rather
+than in the chick's energy budget.
 \end{abstract}
 
 \section{Introduction}
@@ -225,6 +228,17 @@ that a universal ``all growth arrests'' rule is not neutral. That rule
 \emph{is} the fat-priority assumption; applied to every species it collapses
 all four archetypes onto the fixed-allocation null, which is exactly what we
 observed before the defence set was introduced.
+
+\subsection{Digesta and gut atrophy}
+
+Two further terms were added in order to test explanations of the acute
+deprivation result (Section~6.2). Gut contents $G_c$ are tracked as a
+non-structural quantity that is not part of $M$ but is part of what a
+balance reads, with observed mass $M_{\mathrm{obs}} = M + G_c$; and the
+digestive tract atrophies while unfed at rate $k_{\mathrm{atr}}$. Neither
+affects any trajectory under continuous provisioning: $\varphi \equiv 1$ in
+both the abundance and food-stress regimes, so the atrophy term vanishes and
+$G_c$ sits at its steady state.
 
 \subsection{Pre-fledging recession}
 
@@ -393,30 +407,57 @@ thereafter. A manipulation more severe than the brood enlargement should
 therefore reveal wing depression in the swallow, and the model predicts
 roughly where.
 
-\subsection{A discrepancy we are not explaining away}
+\subsection{A discrepancy, and what the control data rule out}
 
 The model reproduces the wing response to acute deprivation ($DW/NW =
 0.999$ against $0.97$) and the direction and significance of the contrast,
-but returns $DM/NM \approx 0.80$ against $0.34$ observed. We report this
-rather than tuning it away, because the gap is structural and informative.
+but returns $DM/NM \approx 0.79$ against $0.34$ observed. We report this
+rather than tuning it away. The model can, however, say something sharper
+about it than that it is unexplained.
 
 A $6.5$\,h fast withholds about $13.5\%$ of the energy delivered across the
 $48$\,h measurement window. In a tissue-only budget it therefore cannot
 remove two thirds of two days' net accretion unless growth is already near
-zero -- no parameterisation that also reproduces the growth curves can
-achieve it. Two effects outside the model's scope account for the
-remainder. The first is gut clearance: the authors' own control shows that
-$0.79$\,g of the $0.84$\,g lost during the fast was recovered as faeces, so
-acute mass loss is overwhelmingly digesta, which a tissue model does not
-carry. The second is post-fast competitive asymmetry against unmanipulated
-broodmates, a brood-level process rather than a property of an individual's
-energy budget.
+zero. Something must make the fast \emph{persist}. Two mechanisms could do
+so, and we extended the model to test both: gut contents, and atrophy of the
+digestive tract itself. The gut-content control of \citet{ashton2002}
+excludes each of them.
 
-Both confounds are absent from the sustained brood manipulation, which is
-accordingly the stronger quantitative test -- and there the model's
-agreement is close. Representing gut contents as a fifth, non-structural
-compartment would let the model address the acute measurement directly, and
-is the obvious next step.
+\paragraph{Digesta.} Gut fill is now tracked as a fifth, non-structural
+quantity, $G_c$, with $dG_c/dt = I_{\mathrm{gross}}/q_{\mathrm{diet}} -
+G_c/\tau_{\mathrm{gut}}$. Retention time was fitted so that the modelled
+digesta lost over $6.5$\,h equals the $0.79$\,g of faeces the control
+recovered, which the model matches to $0.79$\,g against a total acute loss
+of $1.00$\,g (observed $0.84$). But digesta cannot move the $48$\,h ratio:
+chicks were weighed at the start of deprivation and again on the second
+morning, at a comparable point in the daily cycle, so gut fill is similar at
+both endpoints and very largely cancels.
+
+\paragraph{Gut atrophy.} This mechanism \emph{would} persist. The tract is
+the most labile tissue a nestling carries, it atrophies within hours when
+unfed, and because assimilation capacity is proportional to $D$ a shrunken
+tract throttles intake for a day or more after refeeding. We implemented it
+as $\dot{D} \mathrel{-}= k_{\mathrm{atr}} D (1-\varphi)$. It is, however,
+bounded by the same control: of the $0.84$\,g lost, $0.79$\,g was faeces,
+leaving at most about $0.05$\,g for tissue of any kind. That caps
+$k_{\mathrm{atr}}$ near $0.15$\,d$^{-1}$ in the swallow. Atrophy large
+enough to shift $DM/NM$ materially would have produced a non-faecal loss
+several times larger than was measured. Setting $k_{\mathrm{atr}}$ to the
+value the control permits returns $DM/NM$ to $0.79$.
+
+The residual therefore cannot be located in the individual energy budget at
+all, and this is the useful conclusion. The control was collected to show
+that acute mass loss was gut clearance rather than tissue catabolism, and so
+that the deprivation effect was not a weighing artefact. It does that --- but
+it also, read as a constraint on a mechanistic model, excludes the two
+obvious physiological routes by which a short fast might depress growth for
+two days. What remains is a brood-level process: reduced begging vigour and
+competitive asymmetry against unmanipulated siblings once the chick is
+returned to the nest. That is a property of a brood, not of a chick, and it
+lies outside the scope of a single-individual model.
+
+The sustained brood manipulation is free of this confound, which is why we
+treat it as the primary quantitative test, and there the agreement is close.
 
 \subsection{Limitations}
 

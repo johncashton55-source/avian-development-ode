@@ -95,6 +95,14 @@ class Species:
     a_assim: float        # assimilation efficiency (dimensionless)
 
     # --- digestive processing ---
+    k_atrophy: float      # fractional rate of gut atrophy while unfed, /day.
+                          # NOT free: the Nov 1999 control (n=5) found that
+                          # of 0.84 g lost over a 6.5 h fast, 0.79 g was
+                          # faeces, leaving at most ~0.05 g for tissue. That
+                          # bounds atrophy to ~0.15/day in the swallow.
+    tau_gut: float        # mean retention time of digesta, days. Fitted so
+                          # the modelled 6.5 h digesta loss equals the
+                          # 0.79 g of faeces that control recovered.
     kappa_D: float        # daily energy throughput per g gut (kJ/g/day)
     c_gut: float          # per-meal holding capacity per g gut (g/g)
 
@@ -258,7 +266,7 @@ def delta_of_t(sp: Species, t: float) -> float:
 # --------------------------------------------------------------------------
 
 def rhs(t, y, sp: Species, rg: Regime):
-    W, D, S, F = (max(v, 0.0) for v in y)
+    W, D, S, F, Gc = (max(v, 0.0) for v in y)
     L = W + D + S
 
     # ---- intake, limited both by delivery and by gut capacity -------------
@@ -337,7 +345,23 @@ def rhs(t, y, sp: Species, rg: Regime):
         # lipid must cover both the maintenance deficit and any defended growth
         dF = w * ((E_net - growth_cost) / ETA_CAT) - delta * F
         dS += (1.0 - w) * (E_net / ETA_L)     # terminal somatic catabolism
-    return [dW, dD, dS, dF]
+    # ---- gut atrophy and digesta ----------------------------------------
+    # The digestive tract is the most labile tissue a nestling carries and
+    # among the most expensive per gram to maintain. An unfed tract atrophies
+    # within hours, and because assimilation capacity is proportional to D,
+    # a shrunken tract throttles intake for a day or more after refeeding.
+    # This is what makes an acute fast persist: the cost is not the missed
+    # meals, it is the reduced capacity to exploit the meals that follow.
+    dD -= sp.k_atrophy * D * (1.0 - phi)
+
+    # Digesta. Gut contents are not tissue and are not part of M, but they
+    # are part of what a balance reads, so they are tracked separately.
+    # The authors' own control measured this directly: of the 0.84 g a
+    # swallow chick lost over a 6.5 h fast, 0.79 g was recovered as faeces.
+    wet_in = I_gross / max(sp.q_diet * rg.q_scale, 1e-9)
+    dGc = wet_in - Gc / sp.tau_gut
+
+    return [dW, dD, dS, dF, dGc]
 
 
 # --------------------------------------------------------------------------
@@ -351,7 +375,10 @@ def simulate(sp: Species, rg: Regime = ABUNDANCE, n: int = 1200, t_end=None):
     """
     t_end = sp.T_fledge if t_end is None else t_end
     t_eval = np.linspace(0.0, t_end, n)
-    y0 = [sp.W0, sp.D0, sp.S0, sp.F0]
+    # digesta starts at the steady state of a fed chick
+    _m0 = min(sp.m_meal * rg.m_scale, sp.c_gut * sp.D0)
+    _wet0 = sp.f_meal * rg.f_scale * _m0
+    y0 = [sp.W0, sp.D0, sp.S0, sp.F0, _wet0 * sp.tau_gut]
 
     sol = solve_ivp(
         rhs, (0.0, t_end), y0, args=(sp, rg),
@@ -361,7 +388,7 @@ def simulate(sp: Species, rg: Regime = ABUNDANCE, n: int = 1200, t_end=None):
     if not sol.success:
         raise RuntimeError(f"integration failed for {sp.key}/{rg.label}: {sol.message}")
 
-    W, D, S, F = sol.y
+    W, D, S, F, Gc = sol.y
     M = W + D + S + F
 
     # recompute diagnostics on the solution grid
@@ -387,13 +414,14 @@ def simulate(sp: Species, rg: Regime = ABUNDANCE, n: int = 1200, t_end=None):
         # maintenance plus the cost of the tissue actually laid down. This
         # is what the chick needs, not what is delivered, and unlike the
         # delivery term it peaks and then falls as growth completes.
-        dW_, dD_, dS_, dF_ = rhs(t, [W[i], D[i], S[i], F[i]], sp, rg)
+        dW_, dD_, dS_, dF_, _ = rhs(t, [W[i], D[i], S[i], F[i], Gc[i]], sp, rg)
         lean_rate = max(dW_, 0.0) + max(dD_, 0.0) + max(dS_, 0.0)
         fat_rate = max(dF_ + delta_of_t(sp, t) * F[i], 0.0)
         E_req.append(Cm + EPS_L * lean_rate + EPS_F * fat_rate)
 
     return {
         "t": sol.t, "W": W, "D": D, "S": S, "F": F, "M": M,
+        "Gc": Gc, "M_obs": M + Gc,
         "L": W + D + S,
         "wing_mm": sp.wing_length(W),
         "E_net": np.array(E_net),
@@ -408,7 +436,7 @@ def simulate(sp: Species, rg: Regime = ABUNDANCE, n: int = 1200, t_end=None):
 def interp_at(res, t):
     """Linear interpolation of all state variables at age t."""
     out = {}
-    for k in ("W", "D", "S", "F", "M", "wing_mm"):
+    for k in ("W", "D", "S", "F", "M", "wing_mm", "Gc", "M_obs"):
         out[k] = float(np.interp(t, res["t"], res[k]))
     return out
 
@@ -516,6 +544,7 @@ BLACKBIRD = Species(
     r_W=0.34, r_W_sched=0.3441, t_mid_W=11.21, r_D=0.52, r_S=0.38, r_F=0.30,
     W0=0.35, D0=1.05, S0=4.20, F0=0.15,
     f_meal=45.0, m_meal=0.7450, q_diet=5.0, a_assim=0.74,
+    k_atrophy=0.147, tau_gut=0.056,
     kappa_D=44.0, c_gut=0.26,
     m0=4.750, alpha=0.72, mu0=0.30, p_mu=0.70, m_D=0.30, tau_torpor=0.0,
     defend=("W",), defend_frac=0.95,
@@ -533,6 +562,7 @@ SWALLOW = Species(
     r_W=0.33, r_W_sched=0.2659, t_mid_W=14.51, r_D=0.50, r_S=0.36, r_F=0.50,
     W0=0.09, D0=0.26, S0=0.75, F0=0.05,
     f_meal=32.0, m_meal=0.6160, q_diet=6.2, a_assim=0.72,
+    k_atrophy=0.147, tau_gut=0.0495,
     kappa_D=72.0, c_gut=0.40,
     m0=10.125, alpha=0.72, mu0=0.30, p_mu=0.70, m_D=0.30, tau_torpor=0.05,
     defend=("W",), defend_frac=1.0,
@@ -550,6 +580,7 @@ SWIFT = Species(
     r_W=0.145, r_W_sched=0.1393, t_mid_W=27.71, r_D=0.30, r_S=0.165, r_F=0.22,
     W0=0.20, D0=0.62, S0=2.00, F0=0.10,
     f_meal=8.0, m_meal=2.2909, q_diet=5.6, a_assim=0.76,
+    k_atrophy=0.06, tau_gut=0.12,
     kappa_D=38.0, c_gut=6.00,   # not limiting: delivery-constrained
     m0=5.354, alpha=0.72, mu0=0.32, p_mu=0.70, m_D=0.28, tau_torpor=0.42,   # pronounced torpor
     defend=(), defend_frac=0.0,
@@ -567,6 +598,7 @@ PETREL = Species(
     r_W=0.115, r_W_sched=0.0944, t_mid_W=40.90, r_D=0.26, r_S=0.135, r_F=0.20,
     W0=0.25, D0=0.75, S0=2.60, F0=0.20,
     f_meal=1.0, m_meal=13.3129, q_diet=9.3, a_assim=0.84,    # lipid-rich oil
+    k_atrophy=0.03, tau_gut=0.3,
     kappa_D=60.0, c_gut=20.00,     # deliberately non-binding: Appendix 7
     m0=6.468, alpha=0.72, mu0=0.32, p_mu=0.70, m_D=0.26, tau_torpor=0.18,
     defend=(), defend_frac=0.0,

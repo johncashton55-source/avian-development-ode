@@ -246,24 +246,54 @@ estimated from the **mass** ratio alone, and the wing ratio is then an
 out-of-sample prediction: nothing in the fit sees the wing data. The model
 returns a wing ratio of 1.000 against 0.998 observed.
 
-### The acute-deprivation discrepancy
+### The acute-deprivation discrepancy, and what the control rules out
 
 The model reproduces `DW/NW` (0.999 against 0.97) and the direction and
-significance of the contrast, but returns `DM/NM ≈ 0.80` against 0.34
-observed. This gap is structural and is reported rather than tuned away.
+significance of the contrast, but returns `DM/NM ≈ 0.79` against 0.34
+observed. This is reported rather than tuned away — and the model now says
+something sharper about it than that it is unexplained.
 
 A 6.5 h fast withholds about 13.5% of the energy delivered across the 48 h
-measurement window. In a tissue-only budget it therefore cannot remove two
-thirds of two days' net accretion unless growth is already near zero. Two
-effects outside the model's scope account for the remainder. First, gut
-clearance: the authors' own control shows that 0.79 g of the 0.84 g lost
-during the fast was recovered as faeces, so most acute mass loss is digesta,
-which the model does not carry. Second, post-fast competitive asymmetry
-against unmanipulated siblings, which is a brood-level process and not a
-property of an individual's energy budget.
+window, so in a tissue-only budget it cannot remove two thirds of two days'
+net accretion unless growth is already near zero. Something must make the
+fast *persist*. Two mechanisms could, and both were implemented and tested.
 
-The sustained manipulation of Section 8 is free of both confounds and is
-accordingly the stronger quantitative test.
+**Digesta.** Gut fill is tracked as a fifth, non-structural quantity,
+
+$$ \frac{dG_c}{dt} = \frac{I_{\mathrm{gross}}}{q_{\mathrm{diet}}} - \frac{G_c}{\tau_{\mathrm{gut}}}, \qquad M_{\mathrm{obs}} = M + G_c . $$
+
+Retention time was fitted so the modelled 6.5 h digesta loss equals the
+0.79 g of faeces the control recovered; the model gives 0.79 g, against a
+total acute loss of 1.00 g (observed 0.84). But digesta cannot move the
+48 h ratio. Chicks were weighed at the start of deprivation and again on the
+second morning, at a comparable point in the daily cycle, so gut fill is
+similar at both endpoints and very largely cancels.
+
+**Gut atrophy.** This *would* persist: the tract is the most labile tissue a
+nestling carries, it atrophies within hours when unfed, and since
+assimilation capacity is proportional to `D`, a shrunken tract throttles
+intake for a day or more after refeeding. It is implemented as
+
+$$ \dot{D} \mathrel{-}= k_{\mathrm{atr}} D (1 - \varphi) . $$
+
+But the same control bounds it. Of the 0.84 g lost, 0.79 g was faeces,
+leaving at most about 0.05 g for tissue of any kind, which caps
+`k_atr ≈ 0.15 /day` in the swallow. Atrophy large enough to shift `DM/NM`
+would have produced a non-faecal loss several times larger than was
+measured. At the value the control permits, `DM/NM` returns to 0.79.
+
+**The conclusion.** The residual cannot be located in the individual energy
+budget at all. The control was collected to show that acute mass loss was
+gut clearance rather than tissue catabolism, and hence that the deprivation
+effect was not a weighing artefact. Read as a constraint on a mechanistic
+model, it does more: it excludes the two obvious physiological routes by
+which a short fast might depress growth for two days. What remains is
+brood-level — reduced begging vigour and competitive asymmetry against
+unmanipulated siblings once the chick is returned — which is a property of a
+brood, not of a chick.
+
+The sustained manipulation is free of this confound and is accordingly the
+primary quantitative test.
 
 ---
 

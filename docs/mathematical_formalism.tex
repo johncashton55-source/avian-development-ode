@@ -275,16 +275,43 @@ data. The model returns a wing ratio of $1.000$ against $0.998$ observed.
 
 \paragraph{The acute-deprivation discrepancy.} The model reproduces
 $DW/NW$ ($0.999$ against $0.97$) and the direction and significance of the
-contrast, but returns $DM/NM \approx 0.80$ against $0.34$. This gap is
-structural and is reported rather than tuned away. A 6.5\,h fast withholds
-about 13.5\% of the energy delivered across the 48\,h window, so in a
-tissue-only budget it cannot remove two thirds of two days' net accretion
-unless growth is already near zero. Two effects lie outside the model's
-scope: gut clearance --- the authors' own control shows 0.79\,g of the
-0.84\,g lost was recovered as faeces --- and post-fast competitive
-asymmetry against unmanipulated siblings, a brood-level process. The
-sustained manipulation is free of both and is the stronger quantitative
-test.
+contrast, but returns $DM/NM \approx 0.79$ against $0.34$. This is reported
+rather than tuned away, and the model says something sharper about it than
+that it is unexplained.
+
+A 6.5\,h fast withholds about 13.5\% of the energy delivered across the
+48\,h window, so in a tissue-only budget it cannot remove two thirds of two
+days' net accretion unless growth is already near zero. Something must make
+the fast \emph{persist}. Two mechanisms could, and both were implemented.
+
+\emph{Digesta} is tracked as a fifth, non-structural quantity,
+\begin{equation}
+\frac{dG_c}{dt} = \frac{I_{\mathrm{gross}}}{q_{\mathrm{diet}}}
+- \frac{G_c}{\tau_{\mathrm{gut}}},
+\qquad M_{\mathrm{obs}} = M + G_c ,
+\end{equation}
+with $\tau_{\mathrm{gut}}$ fitted so the modelled 6.5\,h digesta loss equals
+the $0.79$\,g of faeces the control recovered. But chicks were weighed at a
+comparable point in the daily cycle at both ends of the window, so gut fill
+is similar at both endpoints and very largely cancels.
+
+\emph{Gut atrophy} would persist, since assimilation capacity is
+proportional to $D$ and a shrunken tract throttles intake after refeeding:
+\begin{equation}
+\dot{D} \mathrel{-}= k_{\mathrm{atr}} D (1 - \varphi) .
+\end{equation}
+The same control bounds it, however: of the $0.84$\,g lost, $0.79$\,g was
+faeces, leaving at most $\sim 0.05$\,g for tissue, which caps
+$k_{\mathrm{atr}} \approx 0.15$\,d$^{-1}$ in the swallow. At that value
+$DM/NM$ returns to $0.79$.
+
+The residual therefore cannot be located in the individual energy budget.
+The control, collected to show that acute mass loss was gut clearance rather
+than tissue catabolism, also excludes the two obvious physiological routes
+by which a short fast might depress growth for two days. What remains is
+brood-level: reduced begging vigour and competitive asymmetry against
+unmanipulated siblings once the chick is returned. The sustained
+manipulation is free of this confound and is the primary quantitative test.
 
 \section{Numerical implementation}
 

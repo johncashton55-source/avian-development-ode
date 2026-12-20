@@ -31,7 +31,7 @@ FIELDS = ["key", "name", "latin", "archetype",
           "r_W", "r_W_sched", "t_mid_W", "r_D", "r_S", "r_F",
           "W0", "D0", "S0", "F0",
           "f_meal", "m_meal", "q_diet", "a_assim",
-          "kappa_D", "c_gut",
+          "kappa_D", "c_gut", "k_atrophy", "tau_gut",
           "m0", "alpha", "mu0", "p_mu", "m_D", "tau_torpor",
           "defend", "defend_frac", "policy", "theta0", "theta_max", "order",
           "delta_max", "t_rec", "s_rec",
@@ -272,7 +272,8 @@ function cascade(Elean, dem, order) {
 }
 function rhs(sp, p, t, y) {
   const W = Math.max(y[0], 1e-9), D = Math.max(y[1], 1e-9),
-        S = Math.max(y[2], 1e-9), F = Math.max(y[3], 0);
+        S = Math.max(y[2], 1e-9), F = Math.max(y[3], 0),
+        Gc = Math.max(y[4], 0);
   const L = W + D + S;
   const phi = phiOf(p, t);
   const scale = 1 - p.cut;
@@ -317,7 +318,14 @@ function rhs(sp, p, t, y) {
     dF = w * ((Enet - cost) / ETA_CAT) - del * F;
     dS += (1 - w) * (Enet / ETA_L);
   }
-  return [dW, dD, dS, dF];
+  // Gut atrophy: an unfed tract shrinks, and since assimilation capacity
+  // is proportional to D, that throttles intake after refeeding. Bounded
+  // by the authors' control, which left at most ~0.05 g of the 0.84 g
+  // acute loss unaccounted for by faeces.
+  dD -= sp.k_atrophy * D * (1 - phi);
+  // Digesta: not tissue, not part of M, but part of what a balance reads.
+  const dGc = (Igross / Math.max(p.q, 1e-9)) - Gc / sp.tau_gut;
+  return [dW, dD, dS, dF, dGc];
 }
 function wingMM(sp, W) {
   const r = Math.max(W, 0) / sp.W_ref;
@@ -326,13 +334,15 @@ function wingMM(sp, W) {
 /* classical fourth-order Runge-Kutta, fixed step */
 function integrate(sp, p) {
   const h = 0.005, n = Math.round(sp.T_fledge / h);
-  let y = [sp.W0, sp.D0, sp.S0, sp.F0];
+  const m0 = Math.min(sp.m_meal * p.m, sp.c_gut * sp.D0);
+  let y = [sp.W0, sp.D0, sp.S0, sp.F0, p.f * m0 * sp.tau_gut];
   const keep = Math.max(1, Math.round(n / 600));
-  const out = { t: [], W: [], D: [], S: [], F: [], M: [], wing: [] };
+  const out = { t: [], W: [], D: [], S: [], F: [], M: [], wing: [], Gc: [] };
   const push = (t, y) => {
     out.t.push(t); out.W.push(y[0]); out.D.push(y[1]);
     out.S.push(y[2]); out.F.push(Math.max(y[3], 0));
     out.M.push(y[0] + y[1] + y[2] + Math.max(y[3], 0));
+    out.Gc.push(Math.max(y[4], 0));
     out.wing.push(wingMM(sp, y[0]));
   };
   push(0, y);
@@ -346,8 +356,8 @@ function integrate(sp, p) {
     const y4 = y.map((v, j) => v + h * k3[j]);
     const k4 = rhs(sp, p, t + h, y4);
     y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
-    for (let j = 0; j < 4; j++) if (!isFinite(y[j])) y[j] = 0;
-    y[3] = Math.max(y[3], 0);
+    for (let j = 0; j < 5; j++) if (!isFinite(y[j])) y[j] = 0;
+    y[3] = Math.max(y[3], 0); y[4] = Math.max(y[4], 0);
     if ((i + 1) % keep === 0) push(t + h, y);
   }
   return out;
@@ -359,7 +369,7 @@ const SERIES = [
   { k: "M",    lab: "total mass (g)",   col: "#0072B2", dash: [] },
   { k: "wing", lab: "wing chord (mm)",  col: "#D55E00", dash: [] },
   { k: "F",    lab: "fat F (g)",        col: "#009E73", dash: [7, 4] },
-  { k: "W",    lab: "wing mass W (g)",  col: "#CC79A7", dash: [2, 3] },
+  { k: "Gc",   lab: "digesta (g)",      col: "#CC79A7", dash: [2, 3] },
 ];
 function niceMax(v) {
   if (v <= 0) return 1;

@@ -31,7 +31,7 @@ from scipy.optimize import brentq
 
 from empirical import (FIG_A3, GUT_CONTROL, TABLE1, TABLE2, fit_all_fig3,
                        fit_janoschek, janoschek_inflection)
-from model import (ABUNDANCE, SPECIES, STRESS, SWALLOW, Regime,
+from model import (ABUNDANCE, SPECIES, STRESS, SWALLOW, Regime, interp_at,
                    brood_enlargement_experiment, deprivation_experiment,
                    simulate)
 
@@ -190,6 +190,16 @@ def section_deprivation():
     print(f"  Gut-content control (n=5): of {GUT_CONTROL['mass_lost_g']:.2f} g "
           f"lost over 6.5 h, {GUT_CONTROL['faeces_g']:.2f} g was faeces.\n")
 
+    # the acute mass budget itself, now that digesta is tracked
+    dep = simulate(SWALLOW, Regime("dep", fast_windows=((6.0, 6.0 + 6.5 / 24),)),
+                   n=3000, t_end=7.5)
+    a, b = interp_at(dep, 6.0), interp_at(dep, 6.0 + 6.5 / 24)
+    check("acute 6.5 h mass loss", a["M_obs"] - b["M_obs"],
+          GUT_CONTROL["mass_lost_g"], 0.20, " g")
+    check("  of which digesta", a["Gc"] - b["Gc"],
+          GUT_CONTROL["faeces_g"], 0.10, " g")
+    print()
+
     rows = {}
     for sp in SPECIES:
         dm, dw = deprivation_experiment(sp)
@@ -206,19 +216,33 @@ def section_deprivation():
     print(f"         observed contrast t18 = 17.4, P < 0.0001")
 
     print(f"\n  NOTE -- the model gives DM/NM = {dm:.2f} against 0.34 observed.")
-    print("  This gap is structural, and is reported rather than tuned away.")
-    print("  A 6.5 h fast withholds ~13.5% of the energy delivered across the")
-    print("  48 h measurement window, so in a tissue-only budget it cannot")
-    print("  remove ~66% of two days' net accretion unless growth is already")
-    print("  near zero. Two effects outside the model's scope account for the")
-    print("  remainder: gut clearance, which the authors' own control shows")
-    print("  dominates acute mass loss (0.79 g of 0.84 g recovered as")
-    print("  faeces), and post-fast competitive asymmetry against")
-    print("  unmanipulated siblings. The sustained manipulation in section 3")
-    print("  is free of both and is the stronger quantitative test. The wing")
-    print("  result -- the paper's actual discriminator between allocation")
-    print("  models -- is reproduced here to within 0.03.")
-
+    print("  This is reported, not tuned away, and the model now says")
+    print("  something sharper about it than that it is unexplained.")
+    print()
+    print("  Two mechanisms could in principle make a 6.5 h fast persist")
+    print("  across a 48 h window, and the model was extended to test both:")
+    print("  digesta, and atrophy of the digestive tract. The authors' own")
+    print("  control excludes each of them.")
+    print()
+    print("  Digesta is now tracked explicitly, and the model reproduces the")
+    print("  control measurement above. But gut fill is comparable at both")
+    print("  ends of the 48 h window -- the chicks were weighed at the same")
+    print("  point in the daily cycle -- so it very largely cancels and")
+    print("  cannot move the ratio.")
+    print()
+    print("  Gut atrophy would persist, because a shrunken tract throttles")
+    print("  intake after refeeding. But the same control bounds it: of the")
+    print("  0.84 g lost, 0.79 g was faeces, leaving at most ~0.05 g of")
+    print("  tissue. Atrophy large enough to shift DM/NM would have shown up")
+    print("  as a far larger non-faecal loss than was measured.")
+    print()
+    print("  So the residual cannot come from the individual energy budget")
+    print("  at all. It is most plausibly a brood-level process -- reduced")
+    print("  begging vigour and competitive asymmetry against unmanipulated")
+    print("  siblings after the chick is returned -- which is outside the")
+    print("  scope of a single-chick model. The sustained brood manipulation")
+    print("  in section 3 is free of that confound, and there the model")
+    print("  agrees closely.")
 
 # --------------------------------------------------------------------------
 def section_stress():

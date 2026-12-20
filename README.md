@@ -84,8 +84,8 @@ avian-development-ode/
 
 ## Validation
 
-`src/calibrate.py` runs 29 checks against independently published
-measurements and prints each one beside its target. All 29 pass. The
+`src/calibrate.py` runs 31 checks against independently published
+measurements and prints each one beside its target. All 31 pass. The
 comparisons cover peak and fledging mass, wing chord, the daily
 energy-requirement curve of thesis Fig. A3, the brood-manipulation ratios,
 the Janoschek shape parameters fitted to *Ibis* Fig. 3, and the acute
@@ -96,26 +96,35 @@ integrates with LSODA, the browser simulator with classical fixed-step RK4.
 They agree on peak mass, fledging mass and fledging wing chord to three
 significant figures for all four species.
 
-### One discrepancy, reported rather than tuned away
+### One discrepancy, and what the control data rule out
 
 The model reproduces the wing response to acute 6.5 h deprivation
 (`DW/NW` 0.999 against 0.97) and the direction and significance of the
-mass/wing contrast, but returns `DM/NM ≈ 0.80` against 0.34 observed.
+mass/wing contrast, but returns `DM/NM ≈ 0.79` against 0.34 observed.
 
-This is structural. A 6.5 h fast withholds about 13.5% of the energy
-delivered across the 48 h measurement window, so in a tissue-only budget it
-cannot remove two thirds of two days' net accretion unless growth is already
-near zero. The authors' own gut-content control shows why: 0.79 g of the
-0.84 g lost during the fast was recovered as faeces, so acute mass loss is
-overwhelmingly digesta, which the model does not carry. Post-fast
-competitive asymmetry against unmanipulated siblings is a second,
-brood-level effect outside the model's scope.
+A 6.5 h fast withholds only ~13.5% of the energy delivered across the 48 h
+measurement window, so something must make it *persist*. Two mechanisms
+could, and both were implemented and tested:
 
-The sustained brood manipulation is free of both confounds, and there the
-agreement is close. Adding gut contents as a fifth, non-structural
-compartment is the obvious next step.
+- **Digesta**, now tracked as a fifth non-structural quantity. The model
+  reproduces the control measurement (0.79 g of digesta lost over the fast,
+  against 0.79 g of faeces recovered). But chicks were weighed at the same
+  point in the daily cycle at both ends of the window, so gut fill largely
+  cancels and cannot move the ratio.
+- **Gut atrophy**, which *would* persist, since a shrunken tract throttles
+  intake after refeeding. But the same control bounds it: of the 0.84 g
+  lost, 0.79 g was faeces, leaving at most ~0.05 g for tissue. Atrophy big
+  enough to shift `DM/NM` would have shown up as a much larger non-faecal
+  loss. At the permitted value, `DM/NM` returns to 0.79.
 
----
+So the residual is not in the individual energy budget. The control — taken
+to show the deprivation effect was not a weighing artefact — also excludes
+the two obvious physiological explanations, which locates the remainder in
+brood-level competition after the chick is returned to the nest. That is a
+property of a brood, not of a chick.
+
+The sustained brood manipulation is free of this confound, and there the
+agreement is close.
 
 ## Two modelling decisions worth knowing about
 
