@@ -15,6 +15,24 @@ brood-enlargement experiment against the *mass* response alone, the model
 predicts a wing-growth ratio of **1.000** where **0.998** was observed. The
 wing result is out of sample: nothing in the fit sees the wing data.
 
+> **Two versions of the model are in this repository.** The current manuscript
+> uses the *revised* version, with measured nestling fat, swallow water loss,
+> food delivery that follows the chick's needs, and Poisson (random) food
+> supply. In that version the wing result holds only when delivery follows the
+> chick's needs; with constant delivery the predicted ratio is 0.874.
+>
+> | Script | Purpose |
+> |---|---|
+> | `src/model_revised.py` | parameters used in the current manuscript |
+> | `src/make_submission_figures.py` | Figures 1-6 |
+> | `src/stochastic.py` | allocation rules under Poisson food supply |
+> | `src/run_revised.py` | validation, brood experiment and other results |
+> | `src/fit_swallow.py`, `src/fit_archetypes.py` | parameter fits |
+>
+> They also use `src/model.py` and `src/empirical.py`. The rest of this README,
+> the `paper/` and `figures/` folders and the browser simulator describe the
+> *earlier* version, and produced none of the current manuscript's results.
+
 ---
 
 ## Quick start
